@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "notlike-us",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "routes": [
     { "pattern": "notlike.us", "custom_domain": true },
@@ -8,7 +9,10 @@
   ],
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  // Keeps the app's Supabase database awake (free projects pause after 7 days without activity).
+  "triggers": { "crons": ["17 19 * * *"] }
 }
