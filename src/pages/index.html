@@ -1,10 +1,11 @@
 <!--meta {"title":"notlike.us: meet people who are NOT LIKE you","description":"A friendship app that matches you with people who are different from you: another faith, another culture, another generation, the other side of the aisle. Coming soon to iPhone and Android."} -->
-<main>
+<main id="main">
   <div class="wrap hero">
     <div>
       <h1>Meet people who are <em>NOT LIKE</em> you.</h1>
       <p class="lede">notlike.us is a friendship app that introduces you to people who are different from you. Another faith, another culture, another generation, the other side of the aisle. That&rsquo;s the point.</p>
-      <div class="chips" aria-label="Some of the differences we match on">
+      <p class="sr-only">Some of the differences we match on:</p>
+      <div class="chips">
         <span class="chip">Faith</span><span class="chip">Race &amp; culture</span><span class="chip">Home language</span><span class="chip">Politics</span><span class="chip">Generation</span><span class="chip">Upbringing</span><span class="chip">Work</span>
       </div>
       <div class="cta">
@@ -113,6 +114,7 @@
       <div class="email">
         <span class="addr" id="addr">support@notlike.us</span>
         <button class="copy" type="button" id="copy">Copy address</button>
+        <span class="sr-only" role="status" aria-live="polite" id="copied"></span>
       </div>
     </div>
   </section>
@@ -120,7 +122,7 @@
 <script>
 document.getElementById('copy').addEventListener('click', async (e) => {
   const b = e.currentTarget;
-  try { await navigator.clipboard.writeText('support@notlike.us'); b.textContent = 'Copied'; }
+  try { await navigator.clipboard.writeText('support@notlike.us'); b.textContent = 'Copied'; document.getElementById('copied').textContent = 'Email address copied.'; }
   catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('addr')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Selected: press Ctrl+C'; }
   setTimeout(() => { b.textContent = 'Copy address'; }, 2500);
 });

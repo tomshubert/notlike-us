@@ -43,7 +43,7 @@ const WEBSITE_NOTE = {
 };
 for (const [slug, doc] of Object.entries(legal)) {
   const sections = slug === "privacy" ? [...doc.sections, WEBSITE_NOTE] : doc.sections;
-  const body = `<main class="wrap doc">
+  const body = `<main id="main" class="wrap doc">
   <h1>${esc(doc.title)}</h1>
   <p class="updated">Last updated ${esc(doc.updated)}</p>
   <p>${esc(doc.intro)}</p>
